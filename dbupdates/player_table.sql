@@ -1,0 +1,14 @@
+CREATE TABLE player (
+    player_id NUMBER PRIMARY KEY,
+    name VARCHAR(50)
+);
+
+CREATE SEQUENCE player_seq START WITH 1 INCREMENT BY 1;
+
+CREATE OR REPLACE TRIGGER player_trig
+BEFORE INSERT ON player
+FOR EACH ROW
+BEGIN
+    :NEW.player_id := player_seq.NEXTVAL;
+END;
+/
