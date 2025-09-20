@@ -2,7 +2,7 @@ Login as Admin:
 sqlplus sys/[Password]@//localhost:1521/XEPDB1 as sysdba
 
 Login as lsod:
-sqlplus lsod/Password@//localhost:1521/XEDB1
+sqlplus lsod/Password@//localhost:1521/XEPDB1
 
 Make a connection in python:
 import oracledb

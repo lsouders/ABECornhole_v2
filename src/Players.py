@@ -1,20 +1,23 @@
 import pandas as pd
+from Database import Database as db
 
 class Players:
     
     @staticmethod
     def get_players() -> pd.DataFrame:
-        df = pd.read_csv('data/Players.csv')
+        engine = db.get_engine()
+        sql = 'SELECT * from player'
+        df = pd.read_sql(sql, con=engine)
         return df
     
     @staticmethod
     def add_player(name: str) -> int:
-        df = Players.get_players()
-        index = df['Index'].max() + 1
-        new_row = pd.DataFrame({'Name': [name], 'Index': [index]})
-        df = pd.concat([df, new_row], ignore_index=True)
-        df.to_csv('data/Players.csv', index=False)
-        return index
+        conn = db.get_conn()
+        cursor = conn.cursor()
+        sql = f'INSERT INTO player (name) values (:1)'
+        cursor.execute(sql, [name])
+        conn.commit()
+        return
     
     @staticmethod
     def get_player(name) -> int:
@@ -27,3 +30,7 @@ class Players:
         df = Players.get_players()
         name = df[df['Index'] == index]
         return name.iloc[0, 0] if len(name) > 0 else ''
+    
+
+# Players.get_players()
+# Players.add_player('Test')

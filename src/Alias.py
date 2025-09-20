@@ -1,11 +1,14 @@
 import pandas as pd
 from Players import Players as p
+from Database import Database as db
 
 class Alias:
 
     @staticmethod
     def get_alias():
-        df = pd.read_csv('data/Alias.csv')
+        engine = db.get_engine()
+        sql = 'SELECT * FROM alias'
+        df = pd.read_sql(sql, con=engine)
         return df
     
     @staticmethod
